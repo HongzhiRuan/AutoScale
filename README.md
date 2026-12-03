@@ -24,7 +24,7 @@ The WebP images under `static/images/` are web exports of Figures 1, 2 and 4 fro
 
 ## Publication
 
-The repository is private and GitHub Pages is disabled. The reserved repository address is <https://github.com/HongzhiRuan/NeurIPS-2026-Spotlight-Closed-Loop-Dynamic-Driving-Data-Mixture-for-Real-Synthetic-Co-Training>, and the intended Pages address is <https://hongzhiruan.github.io/NeurIPS-2026-Spotlight-Closed-Loop-Dynamic-Driving-Data-Mixture-for-Real-Synthetic-Co-Training/>.
+The repository is private and GitHub Pages is disabled. The reserved repository address is <https://github.com/HongzhiRuan/AutoScale>, and the intended Pages address is <https://hongzhiruan.github.io/AutoScale/>.
 
 After Pages is enabled and the site is reachable, add a **Project Page** link next to **arXiv** in the AutoScale entry of the [author homepage repository](https://github.com/HongzhiRuan/Hongzhi.github.io).
 

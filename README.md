@@ -1,9 +1,12 @@
-# AutoScale
+# [NeurIPS 2026 Spotlight] Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training
 
-Project website for **Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training**, NeurIPS 2026 Spotlight.
+AutoScale uses closed-loop planner evaluation to select synthetic driving scenes for real-synthetic co-training under a fixed data budget.
 
 - [Paper on arXiv](https://arxiv.org/abs/2605.21372)
+- [Paper PDF](https://arxiv.org/pdf/2605.21372)
 - [Hongzhi Ruan’s homepage](https://hongzhiruan.github.io/Hongzhi.github.io/)
+
+![AutoScale pipeline with scene representation, cluster reweighting, and targeted synthetic data retrieval](static/images/autoscale-pipeline.webp)
 
 ## Local preview
 
@@ -21,7 +24,7 @@ The WebP images under `static/images/` are web exports of Figures 1, 2 and 4 fro
 
 ## Publication
 
-The repository is private and GitHub Pages is disabled. The reserved repository address is <https://github.com/HongzhiRuan/AutoScale>, and the intended Pages address is <https://hongzhiruan.github.io/AutoScale/>.
+The repository is private and GitHub Pages is disabled. The reserved repository address is <https://github.com/HongzhiRuan/NeurIPS-2026-Spotlight-Closed-Loop-Dynamic-Driving-Data-Mixture-for-Real-Synthetic-Co-Training>, and the intended Pages address is <https://hongzhiruan.github.io/NeurIPS-2026-Spotlight-Closed-Loop-Dynamic-Driving-Data-Mixture-for-Real-Synthetic-Co-Training/>.
 
 After Pages is enabled and the site is reachable, add a **Project Page** link next to **arXiv** in the AutoScale entry of the [author homepage repository](https://github.com/HongzhiRuan/Hongzhi.github.io).
 

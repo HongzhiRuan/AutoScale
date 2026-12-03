@@ -12,8 +12,8 @@
   <meta property="og:title" content="[NeurIPS 2026 Spotlight] Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training">
   <meta property="og:description" content="Use closed-loop planning feedback to select synthetic driving scenes under a fixed data budget.">
   <meta property="og:url" content="https://hongzhiruan.github.io/AutoScale/">
-  <meta property="og:image" content="https://hongzhiruan.github.io/AutoScale/static/images/autoscale-pipeline.webp">
-  <meta property="og:image:alt" content="The three stages of the AutoScale data engine">
+  <meta property="og:image" content="https://hongzhiruan.github.io/AutoScale/static/images/co-training-comparison.webp">
+  <meta property="og:image:alt" content="Vanilla synthetic data sampling compared with AutoScale's closed-loop selection">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="citation_title" content="Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training">
   <meta name="citation_author" content="Ruan, Hongzhi">
@@ -71,12 +71,12 @@
           <a class="button secondary" href="https://arxiv.org/pdf/2605.21372">Paper PDF <span aria-hidden="true">↗</span></a>
         </div>
 
-        <figure class="figure hero-figure">
-          <a href="static/images/autoscale-pipeline.webp" aria-label="Open the full-size AutoScale pipeline diagram">
-            <img src="static/images/autoscale-pipeline.webp" width="1994" height="601" fetchpriority="high"
-              alt="AutoScale encodes driving scenes with Graph-RAE, reweights clusters using evaluation feedback, and retrieves targeted scenes from a synthetic database.">
+        <figure class="figure hero-figure" id="motivation">
+          <a href="static/images/co-training-comparison.webp" aria-label="Open the full-size co-training comparison diagram">
+            <img src="static/images/co-training-comparison.webp" width="1875" height="728" fetchpriority="high"
+              alt="Vanilla scaling samples synthetic scenes once. AutoScale feeds planner evaluation into scene analysis, reweighting, and retrieval to update the selected mixture.">
           </a>
-          <figcaption>The AutoScale pipeline uses planning performance to guide which synthetic scenes enter the next training round.</figcaption>
+          <figcaption><strong>Figure 1. Motivation.</strong> Under a fixed training budget, AutoScale uses planner evaluation to prioritize synthetic scenes that address weaknesses in the current planner.</figcaption>
         </figure>
       </div>
     </section>
@@ -95,6 +95,13 @@
           <h2 id="method-heading">Method</h2>
           <p>AutoScale keeps the real training set fixed. In each round, it evaluates the planner on held-out simulated scenes and uses that feedback to update the mixture of synthetic scenes under a fixed budget.</p>
         </div>
+        <figure class="figure">
+          <a href="static/images/autoscale-pipeline.webp" aria-label="Open the full-size AutoScale pipeline diagram">
+            <img src="static/images/autoscale-pipeline.webp" width="1994" height="601" loading="lazy"
+              alt="AutoScale encodes driving scenes with Graph-RAE, reweights clusters using evaluation feedback, and retrieves targeted scenes from a synthetic database.">
+          </a>
+          <figcaption><strong>Figure 2. AutoScale pipeline.</strong> Scene embeddings, cluster reweighting, and targeted retrieval determine which synthetic scenes enter the next training round.</figcaption>
+        </figure>
         <div class="method-steps">
           <article>
             <h3>Scene representation</h3>
@@ -109,13 +116,6 @@
             <p>Vector retrieval selects synthetic scenes similar to underperforming calibration scenes within the reweighted clusters.</p>
           </article>
         </div>
-        <figure class="figure">
-          <a href="static/images/co-training-comparison.webp" aria-label="Open the full-size co-training comparison diagram">
-            <img src="static/images/co-training-comparison.webp" width="1875" height="728" loading="lazy"
-              alt="Vanilla scaling samples synthetic scenes once. AutoScale feeds planner evaluation into scene analysis, reweighting, and retrieval to update the selected mixture.">
-          </a>
-          <figcaption>Vanilla sampling and AutoScale use a fixed training budget. AutoScale adapts the selected mixture after each evaluation.</figcaption>
-        </figure>
       </div>
     </section>
 

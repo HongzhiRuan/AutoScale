@@ -6,7 +6,7 @@ AutoScale uses closed-loop planner evaluation to select synthetic driving scenes
 - [Paper PDF](https://arxiv.org/pdf/2605.21372)
 - [Hongzhi Ruan’s homepage](https://hongzhiruan.github.io/Hongzhi.github.io/)
 
-![AutoScale pipeline with scene representation, cluster reweighting, and targeted synthetic data retrieval](static/images/autoscale-pipeline.webp)
+![Figure 1. Vanilla synthetic data sampling compared with AutoScale's closed-loop selection](static/images/co-training-comparison.webp)
 
 ## Local preview
 

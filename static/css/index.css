@@ -1,0 +1,210 @@
+:root {
+  color-scheme: light;
+  --text: #363636;
+  --heading: #282828;
+  --muted: #575757;
+  --surface: #f5f5f5;
+  --dark: #363636;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font: 0.95rem/1.55 Inter, system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ul, figure, pre {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  color: var(--heading);
+  line-height: 1.2;
+}
+
+h1 {
+  max-width: 48rem;
+  margin-inline: auto;
+  font-size: clamp(1.65rem, 3.6vw, 2.05rem);
+  font-weight: 720;
+  letter-spacing: -0.027em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.45rem, 2.7vw, 1.75rem);
+  font-weight: 690;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.08rem;
+  font-weight: 650;
+}
+
+.container {
+  width: min(52rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.reading {
+  max-width: 43rem;
+}
+
+.hero {
+  padding-block: 1.7rem 0.65rem;
+  text-align: center;
+}
+
+.venue {
+  margin-top: 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 620;
+}
+
+.authors {
+  margin: 0.5rem auto 0;
+  font-size: 1rem;
+  text-wrap: balance;
+}
+
+.authors span {
+  white-space: nowrap;
+}
+
+.affiliations {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.paper-link,
+.resource-pending {
+  padding: 0.46rem 0.85rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.paper-link {
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+.paper-link:hover {
+  background: #242424;
+  text-decoration: underline;
+}
+
+.resource-pending {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid #3170ba;
+  outline-offset: 3px;
+}
+
+.section {
+  padding-block: clamp(1.2rem, 3.3vw, 1.7rem);
+}
+
+#abstract h2 {
+  text-align: center;
+}
+
+.abstract-text {
+  text-align: justify;
+}
+
+.abstract-text p + p {
+  margin-top: 0.65rem;
+}
+
+.section ul {
+  padding-left: 1.35rem;
+}
+
+.section li + li {
+  margin-top: 0.22rem;
+}
+
+.section :is(ul, figure) + h3 {
+  margin-top: 1.1rem;
+}
+
+.section figure + ul {
+  margin-top: 0.65rem;
+}
+
+figure + figure {
+  margin-top: 0.8rem;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.scene-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.table-figure a {
+  display: block;
+  width: min(100%, 47rem);
+  margin-inline: auto;
+  cursor: zoom-in;
+}
+
+.table-figure.compact a {
+  width: min(100%, 21rem);
+}
+
+pre {
+  padding: 0.75rem 0.9rem;
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+code {
+  font: 0.84rem/1.55 "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@media (max-width: 40rem) {
+  .abstract-text {
+    text-align: left;
+  }
+
+  .scene-panels {
+    grid-template-columns: 1fr;
+  }
+}

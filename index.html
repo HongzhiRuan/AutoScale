@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[NeurIPS 2026 Spotlight] Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training</title>
+  <meta name="description" content="AutoScale uses closed-loop planning feedback to select synthetic driving scenes for real-synthetic co-training under a fixed data budget.">
+  <meta name="theme-color" content="#f5f8fc">
+  <link rel="canonical" href="https://hongzhiruan.github.io/AutoScale/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AutoScale">
+  <meta property="og:title" content="[NeurIPS 2026 Spotlight] Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training">
+  <meta property="og:description" content="Use closed-loop planning feedback to select synthetic driving scenes under a fixed data budget.">
+  <meta property="og:url" content="https://hongzhiruan.github.io/AutoScale/">
+  <meta property="og:image" content="https://hongzhiruan.github.io/AutoScale/static/images/co-training-comparison.webp">
+  <meta property="og:image:alt" content="Vanilla synthetic data sampling compared with AutoScale's closed-loop selection">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training">
+  <meta name="citation_author" content="Ruan, Hongzhi">
+  <meta name="citation_author" content="Liu, Pei">
+  <meta name="citation_author" content="Ma, Weiliang">
+  <meta name="citation_author" content="Li, Zhengning">
+  <meta name="citation_author" content="Zhang, Xueyang">
+  <meta name="citation_author" content="Zhan, Kun">
+  <meta name="citation_author" content="Ma, Jun">
+  <meta name="citation_author" content="Xu, Dan">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="NeurIPS">
+  <link rel="icon" href="static/images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+  <!-- Layout adapted from Academic Project Page Template and Nerfies. See README.md for attribution and licensing. -->
+  <main>
+    <header class="hero container">
+      <h1>Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training</h1>
+      <p class="venue">NeurIPS 2026 Spotlight</p>
+      <p class="authors"><span>Hongzhi Ruan</span> · <span>Pei Liu</span> · <span>Weiliang Ma</span> · <span>Zhengning Li</span> · <span>Xueyang Zhang</span> · <span>Kun Zhan</span> · <span>Jun Ma</span> · <span>Dan Xu</span></p>
+      <p class="affiliations">Li Auto · HKUST · HKUST (Guangzhou)</p>
+      <div class="paper-links" role="group" aria-label="Project resources">
+        <a class="paper-link" href="https://arxiv.org/abs/2605.21372" aria-label="Paper on arXiv">Paper</a>
+        <span class="resource-pending">Code (coming soon)</span>
+        <span class="resource-pending">Models and Data (coming soon)</span>
+      </div>
+    </header>
+
+    <section class="section" id="abstract" aria-labelledby="abstract-heading">
+      <div class="container reading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <div class="abstract-text">
+          <p>Data scaling is fundamental to modern deep learning, and grows increasingly critical as autonomous driving shifts to end-to-end learning. Real-world driving data is expensive to annotate and scene-biased, making real-synthetic co-training with near-infinite synthetic data a promising direction. However, naively incorporating all available synthetic data is inefficient and leads to distribution shifts, and optimizing data mixture under practical training budgets remains a critical yet under-explored problem. In this sense, we claim that the mixture of training data requires clear guidance in terms of scene types and quantities.</p>
+          <p>Particularly in this work, we conceptualize the data mixture approximately as a dynamic optimization process that iteratively adjusts the training data mixture to maximize model performance, guided by closed-loop evaluation feedback, and propose AutoScale, a fully automated closed-loop data engine unifying scene representation, data mixture optimization and retrieval, as well as model training and evaluation. Specifically, we propose Graph Regularized AutoEncoder (Graph-RAE) for driving scene representations, introduce Cluster-aware Gradient Ascent (Cluster-GA) for cluster-wise importance estimation and reweighting, and perform cluster-guided vector retrieval to select high-value samples. Experiments on NavSim demonstrate that AutoScale outperforms vanilla co-training and cross-domain baselines, achieving better performance with fewer synthetic samples under constrained budgets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="motivation" aria-labelledby="motivation-heading">
+      <div class="container">
+        <h2 id="motivation-heading">Motivation</h2>
+        <figure>
+          <img src="static/images/co-training-comparison.webp" width="1875" height="728" loading="lazy"
+            alt="Vanilla scaling samples synthetic scenes once. AutoScale feeds planner evaluation into scene analysis, reweighting, and retrieval to update the selected mixture.">
+          <figcaption>Fig. 1</figcaption>
+        </figure>
+        <ul>
+          <li>Naively incorporating all available synthetic driving data is inefficient and can lead to distribution shifts.</li>
+          <li>Real-synthetic co-training requires guidance on which scene types to include and how many samples to select.</li>
+          <li>We formulate data mixing as a dynamic optimization problem guided by evaluation feedback.</li>
+          <li>AutoScale connects data selection, training, and evaluation in a closed loop to iteratively improve the data mixture.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="problem" aria-labelledby="problem-heading">
+      <div class="container">
+        <h2 id="problem-heading">Problem Formulation</h2>
+        <h3>Real-Synthetic Co-Training Task</h3>
+        <ul>
+          <li>Combine a fixed real training set with a fixed budget of selected synthetic samples to improve policy performance.</li>
+          <li>Evaluate the driving policy on a held-out calibration split and use the results to guide data selection.</li>
+        </ul>
+        <h3>Major Challenges</h3>
+        <ul>
+          <li>Diverse driving scenes are structurally complex and difficult to analyze and localize at scale.</li>
+          <li>It is difficult to quantify how scene types and proportions affect policy performance.</li>
+          <li>It is challenging to use failures observed during evaluation to target gaps in the training data.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-heading">
+      <div class="container">
+        <h2 id="method-heading">Methodology</h2>
+        <figure>
+          <img src="static/images/autoscale-pipeline.webp" width="1994" height="601" loading="lazy"
+            alt="AutoScale encodes driving scenes with Graph-RAE, reweights clusters using evaluation feedback, and retrieves targeted scenes from a synthetic database.">
+          <figcaption>Fig. 2</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Graph-RAE.</strong> Encode driving scenes as vectors to group and retrieve similar scenes.</li>
+          <li><strong>Cluster-GA.</strong> Use cluster-aware gradient ascent to iteratively estimate cluster-wise importance weights.</li>
+          <li><strong>Retrieval.</strong> Retrieve high-value synthetic samples that compensate for model weaknesses.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-heading">
+      <div class="container">
+        <h2 id="results-heading">Quantitative Results</h2>
+        <h3>Evaluation on NAVSIM</h3>
+        <figure class="table-figure">
+          <a href="static/images/table-1.png" aria-label="Open full-size Table 1">
+            <img src="static/images/table-1.png" width="2401" height="1056" loading="lazy"
+              alt="Stage-wise planning scores for TransFuser and DiffusionDrive across real and real-synthetic training settings on navhard.">
+          </a>
+          <figcaption>Table 1. Real-synthetic co-training on NAVSIM-v2 navhard</figcaption>
+        </figure>
+        <figure class="table-figure">
+          <a href="static/images/table-2.png" aria-label="Open full-size Table 2">
+            <img src="static/images/table-2.png" width="2401" height="545" loading="lazy"
+              alt="Planning scores for TransFuser and DiffusionDrive across real and real-synthetic training settings on navtest.">
+          </a>
+          <figcaption>Table 2. Real-synthetic co-training on NAVSIM-v2 navtest</figcaption>
+        </figure>
+        <figure class="table-figure">
+          <a href="static/images/table-3.png" aria-label="Open full-size Table 3">
+            <img src="static/images/table-3.png" width="2163" height="577" loading="lazy"
+              alt="Stage-wise scores for Uniform, Chameleon, IWR, and AutoScale data mixtures on navhard.">
+          </a>
+          <figcaption>Table 3. Data mixture methods on NAVSIM-v2 navhard</figcaption>
+        </figure>
+        <h3>Model-Specific Mixtures</h3>
+        <figure class="table-figure compact">
+          <a href="static/images/table-7.png" aria-label="Open full-size Table 7">
+            <img src="static/images/table-7.png" width="952" height="362" loading="lazy"
+              alt="TransFuser scores 84.4 with the cross-optimized mixture and 84.5 with its own. DiffusionDrive scores 85.6 and 85.9, respectively.">
+          </a>
+          <figcaption>Table 7. Cross-model training on NAVSIM-v2 navtest (EPDMS)</figcaption>
+        </figure>
+        <ul>
+          <li>The two 100K selections have a Jaccard similarity of 0.399.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="qualitative" aria-labelledby="qualitative-heading">
+      <div class="container">
+        <h2 id="qualitative-heading">Qualitative Results</h2>
+        <h3>Data Cluster Valuation</h3>
+        <figure>
+          <img src="static/images/cluster-valuation.webp" width="2400" height="569" loading="lazy"
+            alt="A t-SNE plot of scene clusters beside charts of training-set distribution, baseline calibration scores, synthetic-to-real ratios, and per-cluster gains.">
+          <figcaption>Fig. 3</figcaption>
+        </figure>
+        <figure>
+          <div class="scene-panels">
+            <img src="static/images/common-scenes.webp" width="1044" height="340" loading="lazy"
+              alt="Selected common driving scenes from Figure 5">
+            <img src="static/images/long-tail-scenes.webp" width="1044" height="340" loading="lazy"
+              alt="Selected long-tail driving scenes from Figure 5">
+          </div>
+          <figcaption>Fig. 5 (selected panels)</figcaption>
+        </figure>
+        <h3>Data Retrieval</h3>
+        <figure>
+          <img src="static/images/scene-retrieval.webp" width="1816" height="532" loading="lazy"
+            alt="For a roundabout and a left turn, the figure shows the original planning failure, three retrieved synthetic scenes, and the improved trajectory after retraining.">
+          <figcaption>Fig. 4</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="bibtex" aria-labelledby="bibtex-heading">
+      <div class="container">
+        <h2 id="bibtex-heading">BibTeX</h2>
+        <pre><code id="bibtex-code">@inproceedings{ruan2026autoscale,
+  title     = {Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training},
+  author    = {Ruan, Hongzhi and Liu, Pei and Ma, Weiliang and Li, Zhengning
+               and Zhang, Xueyang and Zhan, Kun and Ma, Jun and Xu, Dan},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2605.21372}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

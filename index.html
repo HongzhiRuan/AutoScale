@@ -27,7 +27,7 @@
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="NeurIPS">
   <link rel="icon" href="static/images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="static/css/index.css?v=20261207-github-link">
+  <link rel="stylesheet" href="static/css/index.css?v=20261207-retrieval">
 </head>
 <body>
   <!-- Layout adapted from Academic Project Page Template and Nerfies. See README.md for attribution and licensing. -->
@@ -124,16 +124,6 @@
               alt="Stage-wise planning scores for TransFuser and DiffusionDrive across real and real-synthetic training settings on navhard.">
           </a>
         </figure>
-        <figure class="table-figure mixture-table" aria-labelledby="mixtures-heading">
-          <h3 id="mixtures-heading">Model-Specific Mixtures</h3>
-          <a href="static/images/table-7.png" aria-label="Open full-size Table 7">
-            <img src="static/images/table-7.png" width="952" height="362" loading="lazy"
-              alt="TransFuser scores 84.4 with the cross-optimized mixture and 84.5 with its own. DiffusionDrive scores 85.6 and 85.9, respectively.">
-          </a>
-          <ul class="figure-notes">
-            <li>The two 100K selections have a Jaccard similarity of 0.399.</li>
-          </ul>
-        </figure>
       </div>
     </section>
 
@@ -145,7 +135,7 @@
           <img src="static/images/cluster-valuation.webp" width="2400" height="569" loading="lazy"
             alt="A t-SNE plot of scene clusters beside charts of training-set distribution, baseline calibration scores, synthetic-to-real ratios, and per-cluster gains.">
         </figure>
-        <figure aria-labelledby="data-retrieval-heading">
+        <figure class="retrieval-figure" aria-labelledby="data-retrieval-heading">
           <h3 id="data-retrieval-heading">Data Retrieval</h3>
           <img src="static/images/scene-retrieval.webp" width="1816" height="532" loading="lazy"
             alt="For a roundabout and a left turn, the figure shows the original planning failure, three retrieved synthetic scenes, and the improved trajectory after retraining.">

@@ -181,8 +181,8 @@ figure img {
   cursor: zoom-in;
 }
 
-.mixture-table a {
-  width: min(100%, 21rem);
+.retrieval-figure img {
+  margin-inline: auto;
 }
 
 pre {

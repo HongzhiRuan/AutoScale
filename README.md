@@ -1,33 +1,7 @@
-# [NeurIPS 2026 Spotlight] Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training
+# Closed Loop Dynamic Driving Data Mixture for Real-Synthetic Co-Training
 
-AutoScale uses closed-loop planner evaluation to select synthetic driving scenes for real-synthetic co-training under a fixed data budget.
-
-- [Paper on arXiv](https://arxiv.org/abs/2605.21372)
-- [Paper PDF](https://arxiv.org/pdf/2605.21372)
-- [Hongzhi Ruan’s homepage](https://hongzhiruan.github.io/Hongzhi.github.io/)
+[Paper](https://arxiv.org/abs/2605.21372) · [Project Page](https://hongzhiruan.github.io/AutoScale/) · [Hugging Face](https://huggingface.co/HongzhiRuan/AutoScale)
 
 ![Figure 1. Vanilla synthetic data sampling compared with AutoScale's closed-loop selection](static/images/co-training-comparison.webp)
 
-## Local preview
-
-From the repository root, run:
-
-```sh
-python3 -m http.server 8000
-```
-
-Open <http://localhost:8000/>. The site uses static HTML, CSS and JavaScript with no build step.
-
-## Figures
-
-The WebP images under `static/images/` are web exports of Figures 1, 2 and 4 from the camera-ready paper materials. The results table reports EPDMS from Tables 1 and 2.
-
-## Publication
-
-The repository is private and GitHub Pages is disabled. The reserved repository address is <https://github.com/HongzhiRuan/AutoScale>, and the intended Pages address is <https://hongzhiruan.github.io/AutoScale/>.
-
-After Pages is enabled and the site is reachable, add a **Project Page** link next to **arXiv** in the AutoScale entry of the [author homepage repository](https://github.com/HongzhiRuan/Hongzhi.github.io).
-
-## Website attribution
-
-Adapted from the [Academic Project Page Template](https://github.com/eliahuhorwitz/Academic-project-page-template), based on the [Nerfies project page](https://nerfies.github.io/). The website template is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Coming soon.

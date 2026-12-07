@@ -95,39 +95,25 @@ h3 {
   line-height: 1.4;
 }
 
-.paper-link,
-.resource-pending {
+.paper-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   padding: 0.46rem 0.85rem;
   border-radius: 999px;
   white-space: nowrap;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
 }
 
 .resource-icon {
   line-height: 1;
 }
 
-.code-icon {
-  font-family: ui-monospace, monospace;
-  font-weight: 700;
-}
-
-.paper-link {
-  background: var(--dark);
-  color: #fff;
-  text-decoration: none;
-}
-
 .paper-link:hover {
   background: #242424;
   text-decoration: underline;
-}
-
-.resource-pending {
-  background: var(--surface);
-  color: var(--muted);
 }
 
 :focus-visible {

@@ -76,7 +76,9 @@ h3 {
   text-wrap: balance;
 }
 
-.authors span {
+.authors a {
+  color: #24568f;
+  text-underline-offset: 0.16em;
   white-space: nowrap;
 }
 

@@ -28,18 +28,18 @@ h1, h2, h3 {
 }
 
 h1 {
-  max-width: 48rem;
   margin-inline: auto;
-  font-size: clamp(1.65rem, 3.6vw, 2.05rem);
-  font-weight: 720;
+  font-size: clamp(1.8rem, 4.6vw, 2.6rem);
+  font-weight: 400;
   letter-spacing: -0.027em;
   text-wrap: balance;
 }
 
-h2 {
+.section h2 {
   margin-bottom: 0.9rem;
+  text-align: center;
   font-size: clamp(1.45rem, 2.7vw, 1.75rem);
-  font-weight: 690;
+  font-weight: 400;
   letter-spacing: -0.02em;
 }
 
@@ -59,18 +59,19 @@ h3 {
 }
 
 .hero {
+  width: min(55rem, calc(100% - 2rem));
   padding-block: 1.7rem 0.65rem;
   text-align: center;
 }
 
 .venue {
-  margin-top: 0.65rem;
+  margin-top: 0.95rem;
   font-size: 1.2rem;
-  font-weight: 620;
+  font-weight: 400;
 }
 
 .authors {
-  margin: 0.5rem auto 0;
+  margin: 0.8rem auto 0;
   font-size: 1rem;
   text-wrap: balance;
 }
@@ -89,16 +90,28 @@ h3 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.45rem;
-  margin-top: 0.9rem;
+  margin-top: 1.15rem;
   font-size: 0.86rem;
   line-height: 1.4;
 }
 
 .paper-link,
 .resource-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.46rem 0.85rem;
   border-radius: 999px;
   white-space: nowrap;
+}
+
+.resource-icon {
+  line-height: 1;
+}
+
+.code-icon {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
 }
 
 .paper-link {
@@ -126,16 +139,12 @@ h3 {
   padding-block: clamp(1.2rem, 3.3vw, 1.7rem);
 }
 
-#abstract h2 {
-  text-align: center;
+#bibtex-heading {
+  text-align: left;
 }
 
 .abstract-text {
   text-align: justify;
-}
-
-.abstract-text p + p {
-  margin-top: 0.65rem;
 }
 
 .section ul {
@@ -146,12 +155,13 @@ h3 {
   margin-top: 0.22rem;
 }
 
-.section :is(ul, figure) + h3 {
+.section ul + h3 {
   margin-top: 1.1rem;
 }
 
-.section figure + ul {
+.section .figure-notes {
   margin-top: 0.65rem;
+  padding-left: 0;
 }
 
 figure + figure {
@@ -164,27 +174,28 @@ figure img {
   height: auto;
 }
 
-figcaption {
-  margin-top: 0.25rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-align: center;
+.table-figure,
+#qualitative figure {
+  width: min(100%, 47rem);
+  margin-inline: auto;
+  text-align: left;
 }
 
-.scene-panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
+#qualitative figure {
+  container-type: inline-size;
+}
+
+#qualitative figure img {
+  width: auto;
+  height: min(12rem, 23.7cqw);
 }
 
 .table-figure a {
   display: block;
-  width: min(100%, 47rem);
-  margin-inline: auto;
   cursor: zoom-in;
 }
 
-.table-figure.compact a {
+.mixture-table a {
   width: min(100%, 21rem);
 }
 
@@ -202,9 +213,5 @@ code {
 @media (max-width: 40rem) {
   .abstract-text {
     text-align: left;
-  }
-
-  .scene-panels {
-    grid-template-columns: 1fr;
   }
 }

@@ -27,7 +27,7 @@
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_conference_title" content="NeurIPS">
   <link rel="icon" href="static/images/favicon.png" type="image/png">
-  <link rel="stylesheet" href="static/css/index.css?v=20261207-author-links">
+  <link rel="stylesheet" href="static/css/index.css?v=20261208-figure-bullets">
 </head>
 <body>
   <!-- Layout adapted from Academic Project Page Template and Nerfies. See README.md for attribution and licensing. -->
@@ -75,7 +75,7 @@
           <img src="static/images/co-training-comparison.webp" width="1875" height="728" loading="lazy"
             alt="Vanilla scaling samples synthetic scenes once. AutoScale feeds planner evaluation into scene analysis, reweighting, and retrieval to update the selected mixture.">
         </figure>
-        <ul class="figure-notes">
+        <ul class="figure-notes" role="list">
           <li>Naively incorporating all available driving data is inefficient and leads to distribution shifts.</li>
           <li>Data mixture for real-synthetic co-training requires clear guidance in terms of scene types and quantities.</li>
           <li>We formulate the data mixture as a dynamic optimization process towards better evaluation.</li>
@@ -108,7 +108,7 @@
           <img src="static/images/autoscale-pipeline.webp" width="1994" height="601" loading="lazy"
             alt="AutoScale encodes driving scenes with Graph-RAE, reweights clusters using evaluation feedback, and retrieves targeted scenes from a synthetic database.">
         </figure>
-        <ul class="figure-notes">
+        <ul class="figure-notes" role="list">
           <li><strong>Graph-RAE.</strong> Encode driving scenes as vectors to group and retrieve similar scenes.</li>
           <li><strong>Cluster-GA.</strong> Cluster-aware Gradient Ascent iteratively estimates cluster-wise importance weights.</li>
           <li><strong>Retrieval.</strong> Retrieve high-value synthetic samples that compensate for model weaknesses.</li>

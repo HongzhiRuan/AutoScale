@@ -76,10 +76,10 @@
             alt="Vanilla scaling samples synthetic scenes once. AutoScale feeds planner evaluation into scene analysis, reweighting, and retrieval to update the selected mixture.">
         </figure>
         <ul class="figure-notes">
-          <li>Naively incorporating all available synthetic driving data is inefficient and can lead to distribution shifts.</li>
-          <li>Real-synthetic co-training requires guidance on which scene types to include and how many samples to select.</li>
-          <li>We formulate data mixing as a dynamic optimization problem guided by evaluation feedback.</li>
-          <li>AutoScale connects data selection, training, and evaluation in a closed loop to iteratively improve the data mixture.</li>
+          <li>Naively incorporating all available driving data is inefficient and leads to distribution shifts.</li>
+          <li>Data mixture for real-synthetic co-training requires clear guidance in terms of scene types and quantities.</li>
+          <li>We formulate the data mixture as a dynamic optimization process towards better evaluation.</li>
+          <li>AutoScale unifies data-training-evaluation in a closed loop for recursive improvement of the data mixture.</li>
         </ul>
       </div>
     </section>
@@ -87,16 +87,16 @@
     <section class="section" id="problem" aria-labelledby="problem-heading">
       <div class="container">
         <h2 id="problem-heading">Problem Formulation</h2>
-        <h3>Real-Synthetic Co-Training Task</h3>
+        <h3>Real-synthetic Co-training Task</h3>
         <ul>
-          <li>Combine a fixed real training set with a fixed budget of selected synthetic samples to improve policy performance.</li>
-          <li>Evaluate the driving policy on a held-out calibration split and use the results to guide data selection.</li>
+          <li>Mix the fixed real training set with selected synthetic data under a fixed budget for better policy performance.</li>
+          <li>A held-out calibration split is adopted to evaluate the driving policy and provide feedback for the data mixture.</li>
         </ul>
         <h3>Major Challenges</h3>
         <ul>
           <li>Diverse driving scenes are structurally complex and difficult to analyze and localize at scale.</li>
-          <li>It is difficult to quantify how scene types and proportions affect policy performance.</li>
-          <li>It is challenging to use failures observed during evaluation to target gaps in the training data.</li>
+          <li>Difficult to quantify the impact of the types and proportions of different driving scenes.</li>
+          <li>Challenging to use model failure cases from evaluation for targeted improvements to the training distribution.</li>
         </ul>
       </div>
     </section>
@@ -110,7 +110,7 @@
         </figure>
         <ul class="figure-notes">
           <li><strong>Graph-RAE.</strong> Encode driving scenes as vectors to group and retrieve similar scenes.</li>
-          <li><strong>Cluster-GA.</strong> Use cluster-aware gradient ascent to iteratively estimate cluster-wise importance weights.</li>
+          <li><strong>Cluster-GA.</strong> Cluster-aware Gradient Ascent iteratively estimates cluster-wise importance weights.</li>
           <li><strong>Retrieval.</strong> Retrieve high-value synthetic samples that compensate for model weaknesses.</li>
         </ul>
       </div>
